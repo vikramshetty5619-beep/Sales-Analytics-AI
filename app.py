@@ -13,6 +13,59 @@ st.set_page_config(
     layout="wide"
 )
 
+# ---------------- WELCOME SCREEN ----------------
+
+if "started" not in st.session_state:
+    st.session_state.started = False
+
+if not st.session_state.started:
+
+    st.markdown("""
+        <style>
+        .welcome-box {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .welcome-title {
+            font-size: 55px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .welcome-subtitle {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-description {
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+        </style>
+    """, unsafe_allow_html=True)
+
+    st.markdown("""
+        <div class="welcome-box">
+            <div class="welcome-title">📊 Welcome to Sales Analytics AI</div>
+            <div class="welcome-subtitle">
+                Turn your sales data into meaningful insights.
+            </div>
+            <div class="welcome-description">
+                Analyze sales, visualize trends, calculate statistics,
+                and generate intelligent business insights.
+            </div>
+        </div>
+    """, unsafe_allow_html=True)
+
+    if st.button("🚀 Get Started", use_container_width=True):
+        st.session_state.started = True
+        st.rerun()
+
+    st.stop()
+
+# ---------------- EXISTING WEBSITE ----------------
+
 st.title("📊 Sales Analytics and AI Report Generator")
 
 
